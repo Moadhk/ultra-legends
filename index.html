@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultra Legends | Minecraft Practice</title>
+<style>
+:root{--gold:#ffd66b;--orange:#ff7900;--bg:#100e0c;--panel:#201b16;--muted:#c5b8a8;--gradient:linear-gradient(110deg,var(--gold),var(--orange))}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff7eb;font-family:Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}header{position:sticky;top:0;z-index:5;background:#15110ff2;border-bottom:1px solid #50351e}nav{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 24px;flex-wrap:wrap}.brand{font-size:1.3rem;font-weight:900;letter-spacing:1px;color:var(--gold)}.links{display:flex;gap:20px;flex-wrap:wrap;font-weight:600}.links a:hover{color:var(--gold)}.hero{text-align:center;padding:100px 20px 90px;background:radial-gradient(ellipse at 50% 15%,#643207 0%,#26180e 40%,#100e0c 75%)}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:.8rem;font-weight:700;text-transform:uppercase}h1{font-size:clamp(3rem,9vw,6.5rem);line-height:1.05;margin:18px 0;font-weight:900;letter-spacing:-3px;background:var(--gradient);color:transparent;background-clip:text;-webkit-background-clip:text}h2{font-size:2rem;margin:0 0 20px;color:var(--gold)}p{color:var(--muted);margin:8px 0 16px}.hero p{font-size:1.2rem}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-block;border:0;border-radius:10px;padding:12px 23px;font-weight:800;background:var(--gradient);color:#211000}.btn.secondary{background:#2b2118;color:var(--gold);border:1px solid #79501f}.btn:hover{filter:brightness(1.13)}#status{min-height:1.6em;color:var(--gold);font-size:.9rem}main{max-width:1120px;margin:auto;padding:0 24px}section{padding:38px 0;scroll-margin-top:85px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}.card{background:var(--panel);border:1px solid #53391f;border-radius:14px;padding:22px}.card h3{margin:0 0 8px;color:var(--gold)}.card p{margin:0}.tag{display:inline-block;color:var(--gold);background:#392613;border:1px solid #63421c;border-radius:20px;padding:3px 12px;font-size:.8rem;margin-bottom:12px}footer{text-align:center;padding:28px;border-top:1px solid #50351e;color:var(--muted)}a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+
+body{background:radial-gradient(ellipse at 85% 25%,#30200e 0,transparent 42%),var(--bg)}
+.hero{position:relative;overflow:hidden;padding:110px 20px 95px;background:radial-gradient(ellipse at 50% 0%,#78420d 0%,#34200e 35%,#100e0c 78%)}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background:repeating-linear-gradient(125deg,transparent 0 65px,#e8a32e 66px,transparent 67px 130px);mask-image:linear-gradient(#000,transparent)}
+.hero>*{position:relative}.brand{background:var(--gradient);color:transparent;background-clip:text;-webkit-background-clip:text}.card{background:linear-gradient(145deg,#2d2217,#191510);transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:var(--orange)}.btn{box-shadow:0 4px 22px #ff87002b;transition:filter .2s,transform .2s}.btn:hover{transform:translateY(-2px)}
+.reward{border:1px solid #a45c18;border-radius:18px;padding:26px;background:linear-gradient(120deg,#38230f,#1c1712);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.reward h3{margin:0;color:var(--gold);font-size:1.5rem}.reward p{margin:4px 0}.adlabel{font-size:.7em;border:1px solid currentColor;border-radius:5px;padding:2px 6px}.modal{border:1px solid #a45c18;border-radius:18px;background:#211910;color:#fff7eb;padding:26px;width:min(92vw,460px);box-shadow:0 20px 80px #0009}.modal::backdrop{background:#000b}.modal h2{margin:0 0 8px}.modal input{width:100%;background:#100e0c;color:white;border:1px solid #87602c;border-radius:8px;padding:12px;font:inherit;margin:8px 0 14px}.modal .actions{justify-content:flex-start}.modal button{font:inherit}.modal .btn{font-weight:800}#rewardStatus{color:var(--gold);min-height:1.5em}.close{float:right;background:none;border:0;color:var(--gold);font-size:1.5rem}.steps{color:var(--muted);padding-left:22px}button:disabled{opacity:.55;cursor:not-allowed}section{padding:30px 0} @media(max-width:600px){nav{padding:12px}.links{gap:12px;font-size:.9rem}.hero{padding:65px 16px}main{padding:0 16px}h1{letter-spacing:-2px}}
+
+.hero{padding:115px 20px 105px}.hero h1{text-shadow:0 0 65px #ff9a0030}.hero:after{content:"";position:absolute;bottom:0;left:10%;width:80%;height:1px;background:var(--gradient);box-shadow:0 0 24px #ff9200}.brand:before{content:"◆ ";color:var(--gold)}.eyebrow{letter-spacing:3px}.card{border-radius:18px;position:relative;overflow:hidden}.card:before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:var(--gradient);opacity:.8}.tierbar{display:flex;align-items:center;gap:12px;margin:20px 0}.tierbar select{background:#241b13;color:var(--gold);border:1px solid #81531e;border-radius:9px;padding:10px 16px;font:inherit}.rankpanel{border:1px solid #64431e;border-radius:16px;overflow:hidden;background:#1b1712}.rankhead,.rankrow{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px;padding:11px 18px}.rankhead{background:#39250f;color:var(--gold);font-weight:800}.rankrow{border-top:1px solid #3e2c1a;color:var(--muted)}.rankrow span:first-child{color:var(--gold);font-weight:800}.small{font-size:.85rem}.links a{transition:color .2s}.links a:hover{text-decoration:underline}.btn{border-radius:12px} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav><a class="brand" href="#home">ULTRA LEGENDS</a><div class="links"><a href="#home">Home</a><a href="#arenas">Arenas</a><a href="#tiers">KillTiers</a><a href="#news">News</a><a href="https://discord.gg/YCPVY6ZDfk">Discord</a></div></nav></header>
+<div class="hero" id="home"><div class="eyebrow">Minecraft Practice Server</div><h1>ULTRA LEGENDS</h1><p>Practice PvP. Climb the tiers. Become a legend.</p><div class="actions"><button class="btn" id="copy">Copy Server IP</button><a class="btn secondary" href="https://discord.gg/YCPVY6ZDfk">Join Discord</a></div><p id="status" role="status">ultralegends.mcsh.gg</p></div>
+<main>
+<section id="arenas"><h2>FFA Arenas</h2><div class="cards">
+<div class="card"><h3>Strength</h3><p>Practice strength-based PvP.</p></div>
+<div class="card"><h3>LifeSteal</h3><p>Fight with the LifeSteal kit.</p></div>
+<div class="card"><h3>Mole</h3><p>Train with the Mole PvP kit.</p></div>
+<div class="card"><h3>Spear Mace</h3><p>Practice the Spear Mace kit.</p></div>
+<div class="card"><h3>MoneySMP</h3><p>Fight in the MoneySMP arena.</p></div>
+</div></section>
+<section id="tiers"><div class="eyebrow">Competitive rankings</div><h2>KillTiers Leaderboard</h2><p>Explore the tier list. Live player rankings will appear once the server connection is set up.</p><div class="tierbar"><label for="kit">Arena</label><select id="kit"><option>Strength</option><option>LifeSteal</option><option>Mole</option><option>Spear Mace</option><option>MoneySMP</option></select></div><div class="rankpanel"><div class="rankhead"><span>Tier</span><span>Player</span><span>ELO</span></div><div id="rankrows"></div></div><p class="small">Tier names shown as a preview; no live player data connected yet.</p></section>
+<section id="news"><h2>Server News</h2><div class="card"><span class="tag">New season</span><h3>New lobby and arenas</h3><p>Explore the new lobby, try the updated tiers system, and choose a kit with its own arena!</p></div></section>
+</main>
+<footer>© Ultra Legends · Minecraft Practice Server</footer>
+<script>
+const ip='ultralegends.mcsh.gg';
+document.getElementById('copy').addEventListener('click',async()=>{const status=document.getElementById('status');try{await navigator.clipboard.writeText(ip);status.textContent='Server IP copied!';}catch(e){status.textContent='Server IP: '+ip+' (select to copy)';}});
+
+const tiers=['HT1','LT1','HT2','LT2','HT3','LT3','HT4','LT4','HT5','LT5','HT6','MT6','LT6'];
+const rows=document.getElementById('rankrows');
+function renderTiers(){rows.replaceChildren();for(const tier of tiers){const row=document.createElement('div');row.className='rankrow';for(const value of [tier,'—','—']){const cell=document.createElement('span');cell.textContent=value;row.appendChild(cell);}rows.appendChild(row);}}
+renderTiers();
+</script>
+</body>
+</html>
