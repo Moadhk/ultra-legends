@@ -1,47 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<title>Ultra Legends | Minecraft Practice</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="icon.svg"><title>Ultra Legends | Minecraft Practice</title>
 <style>
-:root{--gold:#ffd66b;--orange:#ff7900;--bg:#100e0c;--panel:#201b16;--muted:#c5b8a8;--gradient:linear-gradient(110deg,var(--gold),var(--orange))}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff7eb;font-family:Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}header{position:sticky;top:0;z-index:5;background:#15110ff2;border-bottom:1px solid #50351e}nav{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 24px;flex-wrap:wrap}.brand{font-size:1.3rem;font-weight:900;letter-spacing:1px;color:var(--gold)}.links{display:flex;gap:20px;flex-wrap:wrap;font-weight:600}.links a:hover{color:var(--gold)}.hero{text-align:center;padding:100px 20px 90px;background:radial-gradient(ellipse at 50% 15%,#643207 0%,#26180e 40%,#100e0c 75%)}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:.8rem;font-weight:700;text-transform:uppercase}h1{font-size:clamp(3rem,9vw,6.5rem);line-height:1.05;margin:18px 0;font-weight:900;letter-spacing:-3px;background:var(--gradient);color:transparent;background-clip:text;-webkit-background-clip:text}h2{font-size:2rem;margin:0 0 20px;color:var(--gold)}p{color:var(--muted);margin:8px 0 16px}.hero p{font-size:1.2rem}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-block;border:0;border-radius:10px;padding:12px 23px;font-weight:800;background:var(--gradient);color:#211000}.btn.secondary{background:#2b2118;color:var(--gold);border:1px solid #79501f}.btn:hover{filter:brightness(1.13)}#status{min-height:1.6em;color:var(--gold);font-size:.9rem}main{max-width:1120px;margin:auto;padding:0 24px}section{padding:38px 0;scroll-margin-top:85px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}.card{background:var(--panel);border:1px solid #53391f;border-radius:14px;padding:22px}.card h3{margin:0 0 8px;color:var(--gold)}.card p{margin:0}.tag{display:inline-block;color:var(--gold);background:#392613;border:1px solid #63421c;border-radius:20px;padding:3px 12px;font-size:.8rem;margin-bottom:12px}footer{text-align:center;padding:28px;border-top:1px solid #50351e;color:var(--muted)}a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-
-body{background:radial-gradient(ellipse at 85% 25%,#30200e 0,transparent 42%),var(--bg)}
-.hero{position:relative;overflow:hidden;padding:110px 20px 95px;background:radial-gradient(ellipse at 50% 0%,#78420d 0%,#34200e 35%,#100e0c 78%)}
-.hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background:repeating-linear-gradient(125deg,transparent 0 65px,#e8a32e 66px,transparent 67px 130px);mask-image:linear-gradient(#000,transparent)}
-.hero>*{position:relative}.brand{background:var(--gradient);color:transparent;background-clip:text;-webkit-background-clip:text}.card{background:linear-gradient(145deg,#2d2217,#191510);transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:var(--orange)}.btn{box-shadow:0 4px 22px #ff87002b;transition:filter .2s,transform .2s}.btn:hover{transform:translateY(-2px)}
-.reward{border:1px solid #a45c18;border-radius:18px;padding:26px;background:linear-gradient(120deg,#38230f,#1c1712);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.reward h3{margin:0;color:var(--gold);font-size:1.5rem}.reward p{margin:4px 0}.adlabel{font-size:.7em;border:1px solid currentColor;border-radius:5px;padding:2px 6px}.modal{border:1px solid #a45c18;border-radius:18px;background:#211910;color:#fff7eb;padding:26px;width:min(92vw,460px);box-shadow:0 20px 80px #0009}.modal::backdrop{background:#000b}.modal h2{margin:0 0 8px}.modal input{width:100%;background:#100e0c;color:white;border:1px solid #87602c;border-radius:8px;padding:12px;font:inherit;margin:8px 0 14px}.modal .actions{justify-content:flex-start}.modal button{font:inherit}.modal .btn{font-weight:800}#rewardStatus{color:var(--gold);min-height:1.5em}.close{float:right;background:none;border:0;color:var(--gold);font-size:1.5rem}.steps{color:var(--muted);padding-left:22px}button:disabled{opacity:.55;cursor:not-allowed}section{padding:30px 0} @media(max-width:600px){nav{padding:12px}.links{gap:12px;font-size:.9rem}.hero{padding:65px 16px}main{padding:0 16px}h1{letter-spacing:-2px}}
-
-.hero{padding:115px 20px 105px}.hero h1{text-shadow:0 0 65px #ff9a0030}.hero:after{content:"";position:absolute;bottom:0;left:10%;width:80%;height:1px;background:var(--gradient);box-shadow:0 0 24px #ff9200}.brand:before{content:"◆ ";color:var(--gold)}.eyebrow{letter-spacing:3px}.card{border-radius:18px;position:relative;overflow:hidden}.card:before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:var(--gradient);opacity:.8}.tierbar{display:flex;align-items:center;gap:12px;margin:20px 0}.tierbar select{background:#241b13;color:var(--gold);border:1px solid #81531e;border-radius:9px;padding:10px 16px;font:inherit}.rankpanel{border:1px solid #64431e;border-radius:16px;overflow:hidden;background:#1b1712}.rankhead,.rankrow{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px;padding:11px 18px}.rankhead{background:#39250f;color:var(--gold);font-weight:800}.rankrow{border-top:1px solid #3e2c1a;color:var(--muted)}.rankrow span:first-child{color:var(--gold);font-weight:800}.small{font-size:.85rem}.links a{transition:color .2s}.links a:hover{text-decoration:underline}.btn{border-radius:12px} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-.tiers-link{background:none;border:0;color:inherit;font:inherit;font-weight:600;padding:0}.tiers-link:hover{color:var(--gold);text-decoration:underline}.tiers-link:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-</style>
-</head>
-<body>
-<header><nav><a class="brand" href="#home">ULTRA LEGENDS</a><div class="links"><a href="#home">Home</a><a href="#arenas">Arenas</a><button class="tiers-link" id="tiersButton" type="button">Tiers</button><a href="#news">News</a><a href="https://discord.gg/YCPVY6ZDfk">Discord</a></div></nav></header>
-<div class="hero" id="home"><div class="eyebrow">Minecraft Practice Server</div><h1>ULTRA LEGENDS</h1><p>Practice PvP. Climb the tiers. Become a legend.</p><div class="actions"><button class="btn" id="copy">Copy Server IP</button><a class="btn secondary" href="https://discord.gg/YCPVY6ZDfk">Join Discord</a></div><p id="status" role="status">ultralegends.mcsh.gg</p></div>
+:root{--gold:#ffd66b;--orange:#ff7900;--bg:#130f0b;--panel:#231b13;--line:#5a3d1d;--text:#fff4e2;--muted:#c5b39c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#4d2a08,transparent 60%),var(--bg);color:var(--text);font:16px/1.5 Arial,Helvetica,sans-serif;min-height:100vh}
+h1,h2,.brand{font-family:Arial,Helvetica,sans-serif;font-weight:900;color:var(--gold);line-height:1;margin:0}h1{font-size:clamp(2.6rem,9vw,5.5rem);text-shadow:5px 5px 0 #a34700}h2{font-size:2rem;margin:32px 0 14px}
+main,nav{max-width:960px;margin:auto;padding:0 18px}header{border-bottom:3px solid var(--line)}nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding-block:14px}.brand{font-size:1.4rem;margin-right:auto}a{color:inherit;text-decoration:none}nav a:hover,nav a.on{color:var(--gold);text-decoration:underline}
+.hero{text-align:center;padding:70px 0 30px}
+button,.btn{font:700 1rem Arial,Helvetica,sans-serif;color:var(--text);background:var(--panel);border:2px solid var(--line);padding:10px 18px;cursor:pointer;box-shadow:inset 0 -4px 0 #0006;display:inline-block}button:hover,.btn:hover,button.on{border-color:var(--orange);color:var(--gold)}.gold,.gold:hover{background:var(--orange);color:#211000;border-color:var(--gold)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.card{background:var(--panel);border:2px solid var(--line);padding:16px}.card b{color:var(--gold)}.card p{margin:4px 0 0;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-bottom:8px}.row .n{width:42px;color:var(--muted)}.row .name{flex:1;overflow:hidden;text-overflow:ellipsis}.row:nth-child(1){border-color:var(--gold);background:#3b2a0e}
+img{image-rendering:pixelated}svg{flex:none;vertical-align:middle}.tier{display:flex;align-items:center;gap:8px;min-width:84px}
+dialog{background:var(--panel);color:var(--text);border:3px solid var(--orange);width:min(92vw,440px);padding:20px}dialog::backdrop{background:#000c}.kit{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:8px 0}.kit strong{flex:1}
+.muted{color:var(--muted)}footer{text-align:center;color:var(--muted);padding:40px 16px}
+button,.btn{border-radius:999px}.card,dialog{border-radius:24px}img{border-radius:50%}
+#all{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}#all>div{display:flex;flex-direction:column;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:10px}
+</style></head><body>
+<header><nav><a class="brand" href="#home">Ultra Legends</a><a href="#home" id="nHome">Home</a><a href="#tiers" id="nTiers">Tiers</a><a href="https://discord.gg/YCPVY6ZDfk">Discord</a></nav></header>
 <main>
-<section id="arenas"><h2>FFA Arenas</h2><div class="cards">
-<div class="card"><h3>Strength</h3><p>Practice strength-based PvP.</p></div>
-<div class="card"><h3>LifeSteal</h3><p>Fight with the LifeSteal kit.</p></div>
-<div class="card"><h3>Mole</h3><p>Train with the Mole PvP kit.</p></div>
-<div class="card"><h3>Spear Mace</h3><p>Practice the Spear Mace kit.</p></div>
-<div class="card"><h3>MoneySMP</h3><p>Fight in the MoneySMP arena.</p></div>
-</div></section>
-<section id="news"><h2>Server News</h2><div class="card"><span class="tag">New season</span><h3>New lobby and arenas</h3><p>Explore the new lobby, try the updated tiers system, and choose a kit with its own arena!</p></div></section>
+<div id="home">
+<div class="hero"><h1>ULTRA LEGENDS</h1><p>Practice PvP. Climb the tiers. Become a legend.</p><button class="gold" id="copy">Copy server IP</button> <a class="btn" href="#tiers">View tiers</a><p class="muted" id="ip" role="status">ultralegends.mcsh.gg</p></div>
+<h2>FFA arenas</h2><div class="cards"><div class="card"><b>Strength</b><p>Practice strength-based PvP.</p></div><div class="card"><b>LifeSteal</b><p>Fight with the LifeSteal kit.</p></div><div class="card"><b>Mole</b><p>Train with the Mole PvP kit.</p></div><div class="card"><b>Spear Mace</b><p>Practice the Spear Mace kit.</p></div><div class="card"><b>MoneySMP</b><p>Fight in the MoneySMP arena.</p></div></div>
+<h2>Server news</h2><div class="card"><b>New lobby and arenas</b><p>Explore the new lobby, try the updated tiers system, and choose a kit with its own arena!</p></div>
+</div>
+<div id="tiers" hidden><h2>Tier rankings</h2><p class="muted" id="status">Loading rankings…</p><div class="tabs" id="tabs"></div><div id="board"></div><h2>All tiers</h2><div id="all"></div></div>
 </main>
-<dialog id="soon" class="modal" aria-labelledby="soonTitle"><button class="close" id="closeSoon" type="button" aria-label="Close">×</button><h2 id="soonTitle">[SOON]</h2><p>Tiers are coming soon!</p></dialog>
 <footer>© Ultra Legends · Minecraft Practice Server</footer>
+<dialog id="profile"><div id="details"></div><p><button id="close">Close</button></p></dialog>
 <script>
-const ip='ultralegends.mcsh.gg';
-document.getElementById('copy').addEventListener('click',async()=>{const status=document.getElementById('status');try{await navigator.clipboard.writeText(ip);status.textContent='Server IP copied!';}catch(e){status.textContent='Server IP: '+ip+' (select to copy)';}});
-
-const tiersButton=document.getElementById('tiersButton');
-const soon=document.getElementById('soon');
-tiersButton.addEventListener('click',()=>soon.showModal());
-document.getElementById('closeSoon').addEventListener('click',()=>soon.close());
-soon.addEventListener('click',e=>{if(e.target===soon)soon.close();});
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id);
+const kits={lifesteal:'LifeSteal',strength:'Strength',spearmace:'SpearMace',mole:'Mole',moneysmp:'MoneySMP'};
+const mins=[0,100,220,360,520,700,900,1125,1375,1650,1975,2350,2800,3350,4000];
+const names=['LT5','MT5','HT5','LT4','MT4','HT4','LT3','MT3','HT3','LT2','MT2','HT2','LT1','MT1','HT1'];
+const colors=['#a8a29a','#c98a52','#5fc98a','#54b8ff','#ffcf3f']; // tier 5 -> tier 1
+let players=[],kit='lifesteal';
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+function badge(elo){
+  let i=0;mins.forEach((v,n)=>{if(elo>=v)i=n});
+  const g=Math.floor(i/3),c=colors[g],w=el('span',undefined,'tier');
+  let pips='';for(let p=0;p<=i%3;p++)pips+=`<rect x="${16-(i%3)*3+p*6-2}" y="23" width="4" height="4" fill="#130f0b"/>`;
+  w.innerHTML=`<svg width="30" height="34" viewBox="0 0 32 36" aria-hidden="true"><circle cx="16" cy="18" r="14" fill="${c}" stroke="#fff4e2" stroke-width="2"/><text x="16" y="19" text-anchor="middle" font-size="16" font-weight="900" fill="#130f0b">${5-g}</text>${pips}</svg>`;
+  w.append(el('b',names[i]));w.style.color=c;return w}
+function head(name,size){const img=el('img');img.width=img.height=size;img.alt='';img.src='https://mc-heads.net/avatar/'+encodeURIComponent(name)+'/'+size;img.onerror=()=>img.style.visibility='hidden';return img}
+const stat=(p,k)=>{const s=p.kits?.[k];return s&&s.ranked===true&&Number.isFinite(s.elo)?s:null};
+function render(){
+  $('tabs').replaceChildren(...Object.entries(kits).map(([k,n])=>{const b=el('button',n,k===kit?'on':'');b.onclick=()=>{kit=k;render()};return b}));
+  const list=players.filter(p=>stat(p,kit)).sort((a,b)=>stat(b,kit).elo-stat(a,kit).elo||a.name.localeCompare(b.name));
+  $('board').replaceChildren(...list.map((p,i)=>{const b=el('button',undefined,'row');b.append(el('span','#'+(i+1),'n'),head(p.name,40),el('span',p.name,'name'),badge(stat(p,kit).elo));b.onclick=()=>show(p);return b}));
+  if(!list.length)$('board').append(el('p','No ranked players in this kit yet. Join the server and play a fight.'))}
+function show(p){
+  $('details').replaceChildren(head(p.name,80),el('h2',p.name));
+  for(const [k,n] of Object.entries(kits)){const s=stat(p,k),r=el('div',undefined,'kit');r.append(el('strong',n));if(s)r.append(el('span',s.elo+' ELO','muted'),badge(s.elo));else r.append(el('span','Unranked','muted'));$('details').append(r)}
+  $('profile').showModal()}
+async function load(){
+  try{const r=await fetch('./tiers.json',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();players=d.players.filter(p=>typeof p.name==='string'&&p.kits);
+    $('status').textContent=d.updated?'Last updated '+new Date(d.updated).toLocaleString():'Server rankings'}
+  catch{players=[['Steve',4100,900],['Alex',2400,3400],['Notch',750,150]].map(([name,a,b])=>({name,kits:{lifesteal:{elo:a,ranked:true},strength:{elo:b,ranked:true}}}));
+    $('status').textContent='Example players. Real rankings appear once tiers.json is uploaded.'}
+  render()}
+function route(){const t=location.hash==='#tiers';$('tiers').hidden=!t;$('home').hidden=t;$('nTiers').className=t?'on':'';$('nHome').className=t?'':'on';scrollTo(0,0)}
+$('all').append(...names.map((n,i)=>{const d=el('div');d.append(badge(mins[i]),el('span',mins[i]+'+ ELO','muted'));return d}).reverse());
+addEventListener('hashchange',route);route();load();setInterval(load,600000);
+$('close').onclick=()=>$('profile').close();
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('ultralegends.mcsh.gg');$('ip').textContent='Server IP copied!'}catch{$('ip').textContent='Select to copy: ultralegends.mcsh.gg'}};
+</script></body></html>
