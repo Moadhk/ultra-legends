@@ -38,12 +38,13 @@ const $=id=>document.getElementById(id);
 const kits={lifesteal:'LifeSteal',strength:'Strength',spearmace:'SpearMace',mole:'Mole',moneysmp:'MoneySMP'};
 const mins=[0,100,220,360,520,700,900,1125,1375,1650,1975,2350,2800,3350,4000];
 const names=['LT5','MT5','HT5','LT4','MT4','HT4','LT3','MT3','HT3','LT2','MT2','HT2','LT1','MT1','HT1'];
-const art={strength:'<path d="M20 4v5L10 19l-5-5L15 4zM4 15l5 5M7 17l-4 4"/>',
+const art={overall:'<path d="M7 4h10v5a5 5 0 01-10 0zM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 14v6M8 20h8"/>',
+strength:'<path d="M20 4v5L10 19l-5-5L15 4zM4 15l5 5M7 17l-4 4"/>',
 lifesteal:'<path d="M12 21C5 16 2 12 3 8c1-5 7-5 9-1 2-4 8-4 9 1 1 4-2 8-9 13z"/>',
 mole:'<path d="M4 9c5-7 11-7 16 0M12 4v17"/>',
 spearmace:'<path d="M3 21L14 10M13 5l8-2-2 8z"/><circle cx="6" cy="6" r="3"/><path d="M8 8l12 12"/>',
 moneysmp:'<circle cx="12" cy="12" r="9"/><path d="M15 9c-2-2-6-1-6 1 0 3 6 1 6 4 0 2-4 3-6 1M12 6v12"/>'};
-let players=[],kit='lifesteal';
+let players=[],kit='overall';
 function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
 function icon(k){const t=document.createElement('template');t.innerHTML=`<svg class="ki" viewBox="0 0 24 24" aria-hidden="true">${art[k]}</svg>`;return t.content.firstChild}
 function badge(elo){
@@ -53,13 +54,16 @@ function badge(elo){
   const x=el('span',undefined,'lbl'),st=el('small','★'.repeat(i%3+1));st.setAttribute('aria-hidden','true');x.append(el('b',names[i]),st);w.append(m,x);return w}
 function head(name,size){const img=el('img');img.width=img.height=size;img.alt='';img.src='https://mc-heads.net/avatar/'+encodeURIComponent(name)+'/'+size;img.onerror=()=>img.style.visibility='hidden';return img}
 const stat=(p,k)=>{const s=p.kits?.[k];return s&&s.ranked===true&&Number.isFinite(s.elo)?s:null};
+function total(p){const r=Object.keys(kits).map(k=>stat(p,k)).filter(Boolean);if(!r.length)return null;const sum=r.reduce((a,s)=>a+s.elo,0);return{elo:sum,avg:sum/r.length}}
+const score=p=>kit==='overall'?total(p):stat(p,kit);
 function render(){
-  $('tabs').replaceChildren(...Object.entries(kits).map(([k,n])=>{const b=el('button',n,k===kit?'on':'');b.prepend(icon(k));b.onclick=()=>{kit=k;render()};return b}));
-  const list=players.filter(p=>stat(p,kit)).sort((a,b)=>stat(b,kit).elo-stat(a,kit).elo||a.name.localeCompare(b.name));
-  $('board').replaceChildren(...list.map((p,i)=>{const b=el('button',undefined,'row');b.append(el('span',['🥇','🥈','🥉'][i]||'#'+(i+1),'n'),head(p.name,40),el('span',p.name,'name'),badge(stat(p,kit).elo));b.onclick=()=>show(p);return b}));
-  if(!list.length)$('board').append(el('p','No ranked players in this kit yet. Join the server and play a fight.'))}
+  $('tabs').replaceChildren(...[['overall','Overall'],...Object.entries(kits)].map(([k,n])=>{const b=el('button',n,k===kit?'on':'');b.prepend(icon(k));b.onclick=()=>{kit=k;render()};return b}));
+  const list=players.filter(score).sort((a,b)=>score(b).elo-score(a).elo||a.name.localeCompare(b.name));
+  $('board').replaceChildren(...list.map((p,i)=>{const b=el('button',undefined,'row');b.append(el('span',['🥇','🥈','🥉'][i]||'#'+(i+1),'n'),head(p.name,40),el('span',p.name,'name'),el('span',score(p).elo+' ELO','muted'),badge(kit==='overall'?score(p).avg:score(p).elo));b.onclick=()=>show(p);return b}));
+  if(!list.length)$('board').append(el('p','No ranked players here yet. Join the server and play a fight.'))}
 function show(p){
   $('details').replaceChildren(head(p.name,80),el('h2',p.name));
+  const o=total(p);if(o){const r=el('div',undefined,'kit');r.append(icon('overall'),el('strong','Overall'),el('span',o.elo+' ELO','muted'),badge(o.avg));$('details').append(r)}
   for(const [k,n] of Object.entries(kits)){const s=stat(p,k),r=el('div',undefined,'kit');r.append(icon(k),el('strong',n));if(s)r.append(el('span',s.elo+' ELO','muted'),badge(s.elo));else r.append(el('span','Unranked','muted'));$('details').append(r)}
   $('profile').showModal()}
 async function load(){
