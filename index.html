@@ -1,25 +1,32 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="icon.png?v=2"><title>Ultra Legends | Minecraft Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <style>
 :root{--gold:#ffd66b;--orange:#ff7900;--bg:#130f0b;--panel:#231b13;--line:#5a3d1d;--text:#fff4e2;--muted:#c5b39c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#4d2a08,transparent 60%),var(--bg);color:var(--text);font:16px/1.5 Arial,Helvetica,sans-serif;min-height:100vh}
-h1,h2,.brand{font-family:Arial,Helvetica,sans-serif;font-weight:900;color:var(--gold);line-height:1;margin:0}h1{font-size:clamp(2.6rem,9vw,5.5rem);text-shadow:5px 5px 0 #a34700}h2{font-size:2rem;margin:32px 0 14px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#6a3806,transparent 60%),var(--bg);color:var(--text);font:16px/1.5 Arial,Helvetica,sans-serif;min-height:100vh}
+h1,h2,.brand{font-family:'Russo One',Arial,sans-serif;font-weight:400;color:var(--gold);line-height:1.1;margin:0}h2{font-size:2rem;margin:32px 0 14px}
+h1{font-size:clamp(2.4rem,9vw,5.5rem);background:linear-gradient(#fff3bd,#ffc21f 55%,#ff7900);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #7a3300) drop-shadow(0 0 24px #ff790066)}
 main,nav{max-width:960px;margin:auto;padding:0 18px}header{border-bottom:3px solid var(--line)}nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding-block:14px}.brand{font-size:1.4rem;margin-right:auto}a{color:inherit;text-decoration:none}nav a:hover,nav a.on{color:var(--gold);text-decoration:underline}
-.hero{text-align:center;padding:70px 0 30px}
-button,.btn{font:700 1rem Arial,Helvetica,sans-serif;color:var(--text);background:var(--panel);border:2px solid var(--line);padding:10px 18px;cursor:pointer;box-shadow:inset 0 -4px 0 #0006;display:inline-block}button:hover,.btn:hover,button.on{border-color:var(--orange);color:var(--gold)}.gold,.gold:hover{background:var(--orange);color:#211000;border-color:var(--gold)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.card{background:var(--panel);border:2px solid var(--line);padding:16px}.card b{color:var(--gold)}.card p{margin:4px 0 0;color:var(--muted)}
+.hero{text-align:center;padding:50px 0 30px}.crest{width:96px;height:96px;filter:drop-shadow(0 0 18px #ffc21f99)}
+button,.btn{font:700 1rem Arial,Helvetica,sans-serif;color:var(--text);background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;box-shadow:inset 0 -4px 0 #0006;display:inline-block}button:hover,.btn:hover,button.on{border-color:var(--orange);color:var(--gold)}.gold,.gold:hover{background:linear-gradient(#ffc21f,#ff7900);color:#211000;border-color:var(--gold)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.card{background:linear-gradient(160deg,#3b2a10,var(--panel) 60%);border:2px solid var(--line);border-radius:24px;padding:16px}.card b{color:var(--gold);display:block}.card p{margin:4px 0 0;color:var(--muted)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-bottom:8px}.row .n{width:42px;color:var(--muted)}.row .name{flex:1;overflow:hidden;text-overflow:ellipsis}.row:nth-child(1){border-color:var(--gold);background:#3b2a0e}
-img{image-rendering:pixelated}svg{flex:none;vertical-align:middle}.tier{display:flex;align-items:center;gap:8px;min-width:84px}
-dialog{background:var(--panel);color:var(--text);border:3px solid var(--orange);width:min(92vw,440px);padding:20px}dialog::backdrop{background:#000c}.kit{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:8px 0}.kit strong{flex:1}
+.ki{width:40px;height:40px;fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.tabs .ki{width:20px;height:20px;margin-right:6px}.kit .ki{width:24px;height:24px}
+.row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-bottom:8px}.row .n{width:42px;color:var(--muted)}.row .name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.row:nth-child(1){border-color:var(--gold);background:#3b2a0e}.row:nth-child(2){border-color:#d5dbe3}.row:nth-child(3){border-color:#cd7f45}
+img{image-rendering:pixelated;border-radius:50%}svg{flex:none;vertical-align:middle}.tier{display:inline-flex;align-items:center;gap:8px;min-width:104px;--a:#d4d4d4;--b:#6b6b6b}.t4{--a:#e0d3b8;--b:#8a7a5c}.t3{--a:#f3dc9c;--b:#a67f36}.t2{--a:#ffe27a;--b:#c98a00}.t1{--a:#fff6b0;--b:#ff9d00}
+.medal{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,var(--a),var(--b));border:2px solid var(--a);box-shadow:inset 0 0 0 3px #0003,0 3px 0 #0008;color:#241605;font-size:18px}.t1 .medal,.t2 .medal{box-shadow:inset 0 0 0 3px #0003,0 0 14px var(--b)}
+.lbl{display:flex;flex-direction:column;line-height:1.1;text-align:left;color:var(--a)}.lbl b{font-family:'Russo One',Arial,sans-serif;font-weight:400}.lbl small{letter-spacing:1px;font-size:11px}
+dialog{background:var(--panel);color:var(--text);border:3px solid var(--orange);border-radius:24px;width:min(92vw,440px);padding:20px}dialog::backdrop{background:#000c}.kit{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:8px 0}.kit strong{flex:1}
 .muted{color:var(--muted)}footer{text-align:center;color:var(--muted);padding:40px 16px}
-button,.btn{border-radius:999px}.card,dialog{border-radius:24px}img{border-radius:50%}
 #all{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}#all>div{display:flex;flex-direction:column;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:10px}
+.card,.row,#all>div{transition:transform .15s,box-shadow .15s}.card:hover,.row:hover,#all>div:hover{transform:translateY(-3px);box-shadow:0 8px 24px #ff790044}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><nav><a class="brand" href="#home">Ultra Legends</a><a href="#home" id="nHome">Home</a><a href="#tiers" id="nTiers">Tiers</a><a href="https://discord.gg/YCPVY6ZDfk">Discord</a></nav></header>
 <main>
 <div id="home">
-<div class="hero"><h1>ULTRA LEGENDS</h1><p>Practice PvP. Climb the tiers. Become a legend.</p><button class="gold" id="copy">Copy server IP</button> <a class="btn" href="#tiers">View tiers</a><p class="muted" id="ip" role="status">ultralegends.mcsh.gg</p></div>
-<h2>FFA arenas</h2><div class="cards"><div class="card"><b>Strength</b><p>Practice strength-based PvP.</p></div><div class="card"><b>LifeSteal</b><p>Fight with the LifeSteal kit.</p></div><div class="card"><b>Mole</b><p>Train with the Mole PvP kit.</p></div><div class="card"><b>Spear Mace</b><p>Practice the Spear Mace kit.</p></div><div class="card"><b>MoneySMP</b><p>Fight in the MoneySMP arena.</p></div></div>
+<div class="hero"><svg class="crest" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14l9 8 7-14 7 14 9-8-4 24H12z" fill="#ffc21f" stroke="#fff3bd" stroke-width="2" stroke-linejoin="round"/><path d="M13 43h22" stroke="#ff7900" stroke-width="4"/></svg><h1>ULTRA LEGENDS</h1><p>Practice PvP. Climb the tiers. Become a legend.</p><button class="gold" id="copy">Copy server IP</button> <a class="btn" href="#tiers">View tiers</a><p class="muted" id="ip" role="status">ultralegends.mcsh.gg</p></div>
+<h2>FFA arenas</h2><div class="cards"><div class="card" data-k="strength"><b>Strength</b><p>Practice strength-based PvP.</p></div><div class="card" data-k="lifesteal"><b>LifeSteal</b><p>Fight with the LifeSteal kit.</p></div><div class="card" data-k="mole"><b>Mole</b><p>Train with the Mole PvP kit.</p></div><div class="card" data-k="spearmace"><b>Spear Mace</b><p>Practice the Spear Mace kit.</p></div><div class="card" data-k="moneysmp"><b>MoneySMP</b><p>Fight in the MoneySMP arena.</p></div></div>
 <h2>Server news</h2><div class="card"><b>New lobby and arenas</b><p>Explore the new lobby, try the updated tiers system, and choose a kit with its own arena!</p></div>
 </div>
 <div id="tiers" hidden><h2>Tier rankings</h2><p class="muted" id="status">Loading rankings…</p><div class="tabs" id="tabs"></div><div id="board"></div><h2>All tiers</h2><div id="all"></div></div>
@@ -31,25 +38,29 @@ const $=id=>document.getElementById(id);
 const kits={lifesteal:'LifeSteal',strength:'Strength',spearmace:'SpearMace',mole:'Mole',moneysmp:'MoneySMP'};
 const mins=[0,100,220,360,520,700,900,1125,1375,1650,1975,2350,2800,3350,4000];
 const names=['LT5','MT5','HT5','LT4','MT4','HT4','LT3','MT3','HT3','LT2','MT2','HT2','LT1','MT1','HT1'];
-const colors=['#a8a29a','#c98a52','#5fc98a','#54b8ff','#ffcf3f']; // tier 5 -> tier 1
+const art={strength:'<path d="M20 4v5L10 19l-5-5L15 4zM4 15l5 5M7 17l-4 4"/>',
+lifesteal:'<path d="M12 21C5 16 2 12 3 8c1-5 7-5 9-1 2-4 8-4 9 1 1 4-2 8-9 13z"/>',
+mole:'<path d="M4 9c5-7 11-7 16 0M12 4v17"/>',
+spearmace:'<path d="M3 21L14 10M13 5l8-2-2 8z"/><circle cx="6" cy="6" r="3"/><path d="M8 8l12 12"/>',
+moneysmp:'<circle cx="12" cy="12" r="9"/><path d="M15 9c-2-2-6-1-6 1 0 3 6 1 6 4 0 2-4 3-6 1M12 6v12"/>'};
 let players=[],kit='lifesteal';
 function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+function icon(k){const t=document.createElement('template');t.innerHTML=`<svg class="ki" viewBox="0 0 24 24" aria-hidden="true">${art[k]}</svg>`;return t.content.firstChild}
 function badge(elo){
   let i=0;mins.forEach((v,n)=>{if(elo>=v)i=n});
-  const g=Math.floor(i/3),c=colors[g],w=el('span',undefined,'tier');
-  let pips='';for(let p=0;p<=i%3;p++)pips+=`<rect x="${16-(i%3)*3+p*6-2}" y="23" width="4" height="4" fill="#130f0b"/>`;
-  w.innerHTML=`<svg width="30" height="34" viewBox="0 0 32 36" aria-hidden="true"><circle cx="16" cy="18" r="14" fill="${c}" stroke="#fff4e2" stroke-width="2"/><text x="16" y="19" text-anchor="middle" font-size="16" font-weight="900" fill="#130f0b">${5-g}</text>${pips}</svg>`;
-  w.append(el('b',names[i]));w.style.color=c;return w}
+  const g=Math.floor(i/3),w=el('span',undefined,'tier t'+(5-g));
+  const m=el('span',undefined,'medal');m.innerHTML=`<i class="fa-solid fa-${['shield-halved','award','medal','trophy','crown'][g]}" aria-hidden="true"></i>`;
+  const x=el('span',undefined,'lbl'),st=el('small','★'.repeat(i%3+1));st.setAttribute('aria-hidden','true');x.append(el('b',names[i]),st);w.append(m,x);return w}
 function head(name,size){const img=el('img');img.width=img.height=size;img.alt='';img.src='https://mc-heads.net/avatar/'+encodeURIComponent(name)+'/'+size;img.onerror=()=>img.style.visibility='hidden';return img}
 const stat=(p,k)=>{const s=p.kits?.[k];return s&&s.ranked===true&&Number.isFinite(s.elo)?s:null};
 function render(){
-  $('tabs').replaceChildren(...Object.entries(kits).map(([k,n])=>{const b=el('button',n,k===kit?'on':'');b.onclick=()=>{kit=k;render()};return b}));
+  $('tabs').replaceChildren(...Object.entries(kits).map(([k,n])=>{const b=el('button',n,k===kit?'on':'');b.prepend(icon(k));b.onclick=()=>{kit=k;render()};return b}));
   const list=players.filter(p=>stat(p,kit)).sort((a,b)=>stat(b,kit).elo-stat(a,kit).elo||a.name.localeCompare(b.name));
-  $('board').replaceChildren(...list.map((p,i)=>{const b=el('button',undefined,'row');b.append(el('span','#'+(i+1),'n'),head(p.name,40),el('span',p.name,'name'),badge(stat(p,kit).elo));b.onclick=()=>show(p);return b}));
+  $('board').replaceChildren(...list.map((p,i)=>{const b=el('button',undefined,'row');b.append(el('span',['🥇','🥈','🥉'][i]||'#'+(i+1),'n'),head(p.name,40),el('span',p.name,'name'),badge(stat(p,kit).elo));b.onclick=()=>show(p);return b}));
   if(!list.length)$('board').append(el('p','No ranked players in this kit yet. Join the server and play a fight.'))}
 function show(p){
   $('details').replaceChildren(head(p.name,80),el('h2',p.name));
-  for(const [k,n] of Object.entries(kits)){const s=stat(p,k),r=el('div',undefined,'kit');r.append(el('strong',n));if(s)r.append(el('span',s.elo+' ELO','muted'),badge(s.elo));else r.append(el('span','Unranked','muted'));$('details').append(r)}
+  for(const [k,n] of Object.entries(kits)){const s=stat(p,k),r=el('div',undefined,'kit');r.append(icon(k),el('strong',n));if(s)r.append(el('span',s.elo+' ELO','muted'),badge(s.elo));else r.append(el('span','Unranked','muted'));$('details').append(r)}
   $('profile').showModal()}
 async function load(){
   try{const r=await fetch('./tiers.json',{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();players=d.players.filter(p=>typeof p.name==='string'&&p.kits);
@@ -58,6 +69,7 @@ async function load(){
     $('status').textContent='Example players. Real rankings appear once tiers.json is uploaded.'}
   render()}
 function route(){const t=location.hash==='#tiers';$('tiers').hidden=!t;$('home').hidden=t;$('nTiers').className=t?'on':'';$('nHome').className=t?'':'on';scrollTo(0,0)}
+document.querySelectorAll('[data-k]').forEach(c=>c.prepend(icon(c.dataset.k)));
 $('all').append(...names.map((n,i)=>{const d=el('div');d.append(badge(mins[i]),el('span',mins[i]+'+ ELO','muted'));return d}).reverse());
 addEventListener('hashchange',route);route();load();setInterval(load,600000);
 $('close').onclick=()=>$('profile').close();
